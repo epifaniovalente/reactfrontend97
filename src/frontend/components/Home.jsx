@@ -10,7 +10,7 @@ const [curso, setCurso] = useState("");
 //   "12ª Classe": ["Cyber Segurança", "Inteligência Artificial"]
 // }
 
-function Home() {
+export default function Home() {
   return (
     <section className="text-slate-600">
       <form method="get">
@@ -47,4 +47,4 @@ function Home() {
   );
 }
 
-export default Home;
+

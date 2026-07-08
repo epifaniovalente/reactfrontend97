@@ -1,0 +1,663 @@
+:root {
+    --red: #CC1F1A;
+    --red-dark: #9B1515;
+    --red-light: #E53E3A;
+    --gold: #F5A623;
+    --black: #0D0D0D;
+    --off-white: #F7F4EF;
+    --gray-soft: #E8E4DD;
+}
+
+/* * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+} */
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.brand {
+    font-family: 'Sora', sans-serif;
+}
+
+/* ─── Geometric background ─── */
+.bg_geo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg_geo::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 55vw;
+    height: 55vw;
+    max-width: 700px;
+    max-height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 60% 40%, rgba(204, 31, 26, 0.13) 0%, rgba(204, 31, 26, 0.03) 60%, transparent 80%);
+}
+
+.bg_geo::after {
+    content: '';
+    position: absolute;
+    bottom: -8%;
+    left: -5%;
+    width: 45vw;
+    height: 45vw;
+    max-width: 500px;
+    max-height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.10) 0%, transparent 70%);
+}
+
+.stripe {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    background: linear-gradient(to bottom, var(--gold), var(--red));
+}
+
+/* ─── Map silhouette watermark ─── */
+.angola_silhouette {
+    position: fixed;
+    bottom: -5%;
+    right: -2%;
+    width: 38vw;
+    max-width: 420px;
+    opacity: 0.045;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ─── Navbar ─── */
+.nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+}
+
+.logo_wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo_icon {
+    width: 40px;
+    height: 40px;
+    background: var(--red);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(204, 31, 26, 0.35);
+    flex-shrink: 0;
+}
+
+.logo_icon svg {
+    width: 22px;
+    height: 22px;
+    fill: white;
+}
+
+.logo_text {
+    line-height: 1.15;
+}
+
+.logo_text .brand_main {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.02em;
+}
+
+.logo_text .brand_country {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nav_links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav_links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+}
+
+.nav_links a:hover {
+    color: var(--red);
+}
+
+.flag_badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--gray-soft);
+    border-radius: 20px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #444;
+}
+
+/* ─── Main layout ─── */
+.page {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+}
+
+/* ─── Card container ─── */
+.auth_card {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.04),
+        0 20px 60px rgba(0, 0, 0, 0.10),
+        0 0 0 1px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+    animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── Tab switcher ─── */
+.tab_bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--gray-soft);
+    margin: 1.5rem 1.5rem 0;
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.tab_btn {
+    padding: 0.65rem 1rem;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    background: transparent;
+    color: #888;
+    letter-spacing: 0.01em;
+}
+
+.tab_btn.active {
+    background: #fff;
+    color: var(--red);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+}
+
+/* ─── Card header ─── */
+.card_header {
+    padding: 1.8rem 2rem 0;
+    text-align: center;
+}
+
+.avatar_ring {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(204, 31, 26, 0.08);
+    border: 2px solid rgba(204, 31, 26, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.1rem;
+    animation: pulseBorder 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(204, 31, 26, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(204, 31, 26, 0);
+    }
+}
+
+.avatar_ring svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--red);
+    fill: none;
+    stroke-width: 2;
+}
+
+.card_title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.3rem;
+}
+
+.card_subtitle {
+    font-size: 0.83rem;
+    color: #888;
+    font-weight: 400;
+}
+
+/* ─── Form ─── */
+.card_body {
+    padding: 1.6rem 2rem 2rem;
+}
+
+.form_group {
+    margin-bottom: 1.1rem;
+}
+
+.form_label {
+    display: block;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.input_wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input_icon {
+    position: absolute;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    stroke: #aaa;
+    fill: none;
+    stroke-width: 1.8;
+    pointer-events: none;
+    transition: stroke 0.2s;
+}
+
+.input_field {
+    width: 100%;
+    padding: 0.72rem 1rem 0.72rem 2.5rem;
+    border: 1.5px solid var(--gray-soft);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--black);
+    background: var(--off-white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input_field::placeholder {
+    color: #bbb;
+}
+
+.input_field:focus {
+    border-color: var(--red);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(204, 31, 26, 0.09);
+}
+
+.input_field:focus+.input_focus_indicator {
+    opacity: 1;
+}
+
+.input_field:focus~.input_icon {
+    stroke: var(--red);
+}
+
+.eye_btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.eye_btn:hover {
+    opacity: 1;
+}
+
+.eye_btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: #666;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+.forgot_link {
+    display: block;
+    text-align: right;
+    font-size: 0.77rem;
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 0.4rem;
+    transition: opacity 0.2s;
+}
+
+.forgot_link:hover {
+    opacity: 0.7;
+}
+
+/* ─── Two columns for register ─── */
+.two_col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .two_col {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        padding: 1rem 1.2rem;
+    }
+
+    .nav_links {
+        gap: 1rem;
+    }
+
+    .card_body {
+        padding: 1.4rem 1.4rem 1.8rem;
+    }
+
+    .card_header {
+        padding: 1.6rem 1.4rem 0;
+    }
+
+    .tab_bar {
+        margin: 1.2rem 1.2rem 0;
+    }
+}
+
+/* ─── Select ─── */
+.input_field.select_field {
+    appearance: none;
+    cursor: pointer;
+}
+
+/* ─── Primary button ─── */
+.btn_primary {
+    width: 100%;
+    padding: 0.82rem 1rem;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 13px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(204, 31, 26, 0.35);
+    margin-top: 0.4rem;
+}
+
+.btn_primary:hover {
+    background: var(--red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(204, 31, 26, 0.40);
+}
+
+.btn_primary:active {
+    transform: translateY(0);
+}
+
+.btn_primary svg {
+    width: 16px;
+    height: 16px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2.2;
+}
+
+/* ─── Divider ─── */
+.or_divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.2rem 0;
+    font-size: 0.75rem;
+    color: #bbb;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.or_divider::before,
+.or_divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-soft);
+}
+
+/* ─── Outline button ─── */
+.btn_outline {
+    width: 100%;
+    padding: 0.78rem 1rem;
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid var(--gray-soft);
+    border-radius: 13px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    letter-spacing: 0.01em;
+}
+
+.btn_outline:hover {
+    border-color: var(--red);
+    color: var(--red);
+    background: rgba(204, 31, 26, 0.03);
+}
+
+.btn_outline svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+}
+
+/* ─── Terms ─── */
+.terms_text {
+    font-size: 0.73rem;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 1.2rem;
+}
+
+.terms_text a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms_text a:hover {
+    text-decoration: underline;
+}
+
+/* ─── Checkbox ─── */
+.check_row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+}
+
+.check_row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--red);
+    margin-top: 2px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.check_row label {
+    font-size: 0.74rem;
+    color: #888;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.check_row label a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ─── Panel visibility ─── */
+.panel {
+    /* display: ; */
+}
+
+.panel.active {
+    display: block;
+}
+
+/* ─── Slide animations ─── */
+.panel.active {
+    animation: fadeIn 0.32s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ─── Password strength indicator ─── */
+.strength_bar {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.strength_seg {
+    height: 3px;
+    flex: 1;
+    border-radius: 999px;
+    background: var(--gray-soft);
+    transition: background 0.3s;
+}
+
+/* ─── Social proof pill ─── */
+.proof_pill {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(245, 166, 35, 0.10);
+    border: 1px solid rgba(245, 166, 35, 0.25);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7a5c00;
+    width: fit-content;
+    margin: 0.7rem auto 0;
+    letter-spacing: 0.02em;
+}
+
+.proof_pill span.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}

@@ -10,7 +10,7 @@ function Header({ titulo, links }) {
                 <nav className="flex gap-4">
                     {
                         links.map(link => (
-                            <a key={link.href} href={link.href} className="hover:underline">
+                            <a key={link.href} href={link.href} className="hover:underline transition-all duration-300 ease-in-out cursor-pointer">
                                 {link.label}
                             </a>
                         ))

@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "titulo": "Programador Júnior PHP / MySQL",
+        "empresa": "TecnoAngola",
+        "salario": "250.000 Kz",
+        "status": "Nova"
+    },
+    {
+        "id": 2,
+        "titulo": "Especialista em React e Tailwind",
+        "empresa": "EpiCoder Studios",
+        "salario": "400.000 Kz",
+        "status": "Urgente"
+    }
+]
